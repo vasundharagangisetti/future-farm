@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FUTURE FARM - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7fefd; margin: 0; }
+    header { background: #79cffb; color: #fff; text-align: center; padding: 2em 0; border-radius: 0 0 30px 30px;}
+    h1 { font-size: 2.3em; margin-bottom: 0.5em; letter-spacing: 2px;}
+    nav { display: flex; justify-content: center; gap: 2em; background: #eaf9ed; margin-bottom: 18px; padding: 1em;}
+    nav a { color: #2f9945; font-weight: bold; text-decoration: none; font-size: 1.1em; }
+    .system { max-width: 1100px; margin: 0 auto 23px auto; background: #fff; border-radius: 18px; box-shadow: 0 7px 34px #82c4f739; padding: 1.7em 2em; }
+    .multi-colour { background: linear-gradient(90deg,#79cffb,#f3ffb6,#ffd7e8,#c1f7e6,#bef1ff); box-shadow: 0 4px 22px #b4e5fb36;}
+    h2 { font-size: 1.5em; margin-bottom: 14px; color: #289478;}
+    .card-btn {
+      padding: 0.5em 1.2em; background: linear-gradient(90deg,#fa9b3d,#ffeb00,#38df8c,#61b8e4,#ffa576);
+      color: #095a32; border: none; border-radius: 9px; margin: 7px; font-size: 1em;
+      font-weight: bold; cursor: pointer; box-shadow: 0 2px 8px #b4e5fb63; transition: background 0.3s;
+    }
+    .card-btn:hover { background: linear-gradient(270deg,#fa9b3d,#38df8c,#61b8e4,#ffeb00);}
+    .section-grid { display: flex; gap: 25px; flex-wrap: wrap;}
+    .section-col { flex: 1; min-width: 310px;}
+    label { font-weight: bold; margin-top: 8px;}
+    input, select, textarea { width: 97%; padding: 0.69em; margin-top: 2px; border: 1px solid #b6e6d9; border-radius: 5px; }
+    .add-btn { background: linear-gradient(90deg,#38df8c,#ffa576,#fa9b3d,#ffeb00); color:#3a2e10;
+      border:none;font-size:1em;padding:0.6em 1.2em;border-radius:8px;margin-top:7px;cursor:pointer;font-weight:bold;}
+    .add-btn:hover { background: linear-gradient(270deg,#ffa576,#38df8c,#fa9b3d,#ffeb00);}
+    .cart-list, .order-list, .farmer-orders { background:#f5fcf2; border-radius:10px; margin-top:16px; padding:10px;}
+    .cart-item, .order-item { margin-bottom: 8px; padding: 7px; border-bottom: 1px dashed #b6e6d9;}
+    .info-box { background: #f3ffb6; border-radius: 7px; padding: 12px; margin-top: 8px;}
+    footer { background: #289478; color: #fff; text-align: center; padding: 1em 0; margin-top: 24px; border-radius: 0 0 18px 18px;}
+    .order-info { background: #d5f5e3; border-radius: 7px; padding: 8px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FUTURE FARM</h1>
+    <nav>
+      <a href="#insurance">Insurance</a>
+      <a href="#lens">Disease Lens</a>
+      <a href="#market">Market</a>
+    </nav>
+    <span style="font-size:1.2em; color:#fff9b1;">Smart Farming • Direct Market • Secure Insurance</span>
+  </header>
+  <div class="system multi-colour" id="insurance">
+    <h2>Insurance System</h2>
+    <p>Protect crops and assets with easy insurance plans.</p>
+    <form>
+      <label>Farmer Name</label><input type="text" required placeholder="Enter name">
+      <label>Contact No.</label><input type="tel" required placeholder="Enter phone number">
+      <label>Type of Asset/Crop</label><input type="text" required placeholder="Crop or equipment">
+      <label>Land Size</label><input type="number" required placeholder="Acres">
+      <label>Insurance Needed For</label>
+      <select>
+        <option>Crop Loss</option>
+        <option>Weather Damage</option>
+        <option>Equipment Failure</option>
+        <option>Other</option>
+      </select>
+      <button class="card-btn" type="submit">Apply for Insurance</button>
+    </form>
+    <div class="info-box">Get coverage, quick claims, and peace of mind with FUTURE FARM.</div>
+  </div>
+  <div class="system multi-colour" id="lens">
+    <h2>Lens System: Detect Disease & Get Pesticide</h2>
+    <form id="lensForm">
+      <label>Upload Leaf Image</label><input type="file" accept="image/*" required>
+      <button class="card-btn" type="submit">Detect Disease & Suggest Pesticide</button>
+    </form>
+    <div class="info-box" id="lensResult">Result will include detected disease and recommended pesticide (Prototype only).</div>
+  </div>
+  <div class="system multi-colour" id="market">
+    <h2>Market System</h2>
+    <div class="section-grid">
+      <!-- Consumers -->
+      <div class="section-col">
+        <h3>Order Fresh Produce</h3>
+        <div>
+          <button class="card-btn" onclick="addToCart('Apples', 1, 90)">Add Apples to Cart (₹90/kg)</button>
+          <button class="card-btn" onclick="addToCart('Tomatoes', 1, 42)">Add Tomatoes to Cart (₹42/kg)</button>
+          <button class="card-btn" onclick="addToCart('Beans', 1, 67)">Add Beans to Cart (₹67/kg)</button>
+        </div>
+        <div class="cart-list" id="cartList"></div>
+        <button class="add-btn" onclick="orderCart()">Order Cart</button>
+        <div class="order-list" id="orderList"></div>
+      </div>
+      <!-- Farmers -->
+      <div class="section-col">
+        <h3>Sell Your Products</h3>
+        <form id="sellForm">
+          <label>Product Name</label><input type="text" required id="pName" placeholder="e.g. Mangoes">
+          <label>Quantity (kg)</label><input type="number" required id="pQty" min="1" placeholder="Enter quantity">
+          <label>Price per kg (₹)</label><input type="number" required id="pPrice" min="1" placeholder="Enter price">
+          <label>Images</label><input type="file" multiple id="pImg">
+          <label>Delivery Option</label>
+          <select id="pDeliver">
+            <option>Cash on Delivery</option>
+            <option>Online Payment</option>
+          </select>
+          <button class="add-btn" type="submit">Sell Product</button>
+        </form>
+        <div class="order-info" id="farmerInfo">
+          <strong>Your Production Info</strong><br>
+          Orders Received: <span id="received">0</span><br>
+          Payments: <span id="payments">₹0</span><br>
+          Leftover Stock: <span id="stock">0 kg</span>
+        </div>
+        <div class="farmer-orders" id="farmerOrders"></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 FUTURE FARM • Multi-system Smart Agriculture for All
+  </footer>
+  <script>
+    // Disease Lens Handler (prototype)
+    document.getElementById('lensForm').onsubmit = function(e) {
+      e.preventDefault();
+      document.getElementById('lensResult').innerHTML =
+        "Disease detected: <b>Leaf Blight</b><br>Suggested Pesticide: <b>Captan</b><br>Contact your local agri-store for remedies.";
+    };
+
+    // Consumer Cart System
+    let cart = [];
+    function addToCart(name, qty, price) {
+      cart.push({name, qty, price});
+      displayCart();
+    }
+    function displayCart() {
+      let el = document.getElementById('cartList');
+      el.innerHTML = cart.map(item=><div class='cart-item'>${item.name} - ${item.qty}kg - ₹${item.price}/kg </div>).join('');
+    }
+    function orderCart() {
+      if (cart.length==0){alert('Cart is empty!');return;}
+      let el = document.getElementById('orderList');
+      el.innerHTML = "<div class='order-item'>Order placed for "+cart.length+" items! 🏡🍏</div>";
+      cart = []; displayCart();
+    }
+
+    // Farmer Sell System Info
+    let totalOrders = 0, totalPay = 0, totalStock = 0;
+    document.getElementById('sellForm').onsubmit = function(e) {
+      e.preventDefault();
+      let name = document.getElementById('pName').value;
+      let qty = parseInt(document.getElementById('pQty').value);
+      let price = parseInt(document.getElementById('pPrice').value);
+      let del = document.getElementById('pDeliver').value;
+      totalOrders++;
+      totalPay += qty*price;
+      totalStock += qty;
+      document.getElementById('received').innerText = totalOrders;
+      document.getElementById('payments').innerText = "₹"+totalPay;
+      document.getElementById('stock').innerText = totalStock+" kg";
+      let fo = document.getElementById('farmerOrders');
+      fo.innerHTML += <div class="order-item">Product: <b>${name}</b> | Qty: <b>${qty}kg</b> | Price: ₹${price}/kg | ${del}</div>;
+      e.target.reset();
+    };
+  </script>
+</body>
+</html>

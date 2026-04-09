@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FUTURE FARM - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+       background-image: url('https://wallpaperaccess.com/full/1598228.jpg');
+       background-repeat: no-repeat;
+       background-size: cover;
+       background-attachment: fixed;
+       font-family: Arial, sans-serif; 
+      }
+    .login-box {
+      max-width: 370px; margin: 50px auto; background: #fcfcf0;
+      border-radius: 12px; box-shadow: 0 6px 24px #537851;
+      padding: 2em 2.3em;
+    }
+    h2 { text-align: center; color: #269c41; margin-bottom: 0.5em;}
+    label { display: block; margin-top: 1.1em; color: #297743; font-weight: bold;}
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%; padding: 0.75em; margin-top: 8px;
+      border: 1px solid #b2dfa4; border-radius: 6px; font-size: 1em;
+    }
+    .submit-btn {
+      width: 100%; padding: 1em 0; margin-top: 1.2em; border: none;
+      border-radius: 10px; font-size: 1.1em; font-weight: bold;
+      background: linear-gradient(90deg,#19ae60,#52be80,#f4e285);
+      color: #fff; box-shadow: 0 4px 14px #cde2cc;
+      letter-spacing: 1px; cursor: pointer; transition: background 0.3s;
+    }
+    .submit-btn:hover {
+      background: linear-gradient(90deg,#52be80,#f4e285,#19ae60);
+    }
+    .result { margin-top: 15px; color: #23947f; font-size: 1em; text-align:center;}
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Login to FUTURE FARM</h2>
+    <form id="loginForm">
+      <label for="identifier">Phone Number or Email</label>
+      <input type="text" id="identifier" name="identifier" required
+        placeholder="Enter phone number or email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required
+        placeholder="Enter password">
+
+      <button class="submit-btn" type="submit"><a href="home3.html">LOGIN</a></button>
+    </form>
+    <div class="result" id="loginResult"></div>
+  </div>
+  <script>
+    document.getElementById('loginForm').onsubmit = function(e) {
+      e.preventDefault();
+      var id = document.getElementById('identifier').value.trim();
+      var pwd = document.getElementById('password').value;
+      var isPhone = /^\d{10,}$/.test(id);
+      var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id);
+      if (!isPhone && !isEmail) {
+        document.getElementById('loginResult').innerText = 
+          "Please enter a valid phone number or email address.";
+        return;
+      }
+      if (pwd.length < 4) {
+        document.getElementById('loginResult').innerText = 
+          "Password must be at least 4 characters.";
+        return;
+      }
+      // Prototype, no backend; show success
+      document.getElementById('loginResult').innerText =
+        "Login successful! Redirecting...";
+      setTimeout(function(){ window.location.href="#"; }, 1200);
+    };
+  </script>
+</body>
+</html>

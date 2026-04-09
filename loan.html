@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FUTURE FARM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { 
+    font-family: Arial, sans-serif; 
+    background-image: url('https://wallpaperaccess.com/full/1598228.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin: 0;
+    }
+    header { background: #36bf60; color: #fff; padding: 1.5em 0; text-align: center; }
+    nav { display: flex; justify-content: center; gap: 1.5em; background: #effbe7; margin-bottom: 2em; }
+    nav a { color: #197a3a; text-decoration: none; font-weight: bold; }
+    .container { max-width: 900px; margin: 0 auto; padding: 1em 2em; background: #fff; border-radius: 10px; box-shadow: 0 6px 36px #ccc3; }
+    h1 { color: #197a3a; margin-bottom: 0.5em; }
+    .form-section { margin-bottom: 2em; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 0.6em; margin-top: 4px; border: 1px solid #c8e6c9; border-radius: 5px; }
+    .submit-btn { margin-top: 16px; padding: 1em; border: none; border-radius: 8px; background: linear-gradient(90deg,#71df80,#197a3a,#59c173,#f4e285); color:#fff; font-size:1.1em; font-weight:bold; cursor:pointer; }
+    .result { margin-top: 10px; color: #44b; font-weight: bold; }
+    .market-list { margin-top: 12px; }
+    .market-list div { margin-bottom: 10px; padding: 10px; background: #f8fff8; border: 1px solid #c8e6c9; border-radius: 5px;}
+    footer { background: #197a3a; color: #fff; text-align: center; padding: 0.7em 0; margin-top: 2em; border-radius: 0 0 10px 10px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FUTURE FARM</h1>
+    <h3>Empowering Farmers with Technology</h3>
+  </header>
+  <nav>
+    <a href="#loan">Bank Loan</a>
+    <a href="#lens">Disease Lens</a>
+    <a href="#market">Market</a>
+  </nav>
+  <div class="container">
+
+    <!-- Financial Loan System -->
+    <section id="loan" class="form-section">
+      <h2>Financial Bank Loan Application</h2>
+      <form id="loanForm">
+        <label>Name</label> <input type="text" required>
+        <label>Age</label> <input type="number" required>
+        <label>Contact No</label> <input type="tel" required>
+        <label>Aadhar No</label> <input type="text" required>
+        <label>Ration Card No</label> <input type="text" required>
+        <label>Land Documents (upload)</label> <input type="file" required>
+        <label>Purpose of Loan</label> <textarea required></textarea>
+        <label>Annual Past Income (₹)</label> <input type="number" required>
+        <label>Type of Crop</label>
+        <select required>
+          <option>Wheat</option>
+          <option>Paddy</option>
+          <option>Soybean</option>
+          <option>Pulses</option>
+          <option>Other</option>
+        </select>
+        <label>Land Size (in Acres)</label> <input type="number" required>
+        <label>Own Vehicles (Tractor, etc.)</label>
+        <input type="text" placeholder="List vehicles">
+        <label>Plan for Loan Repayment</label>
+        <textarea required></textarea>
+        <button class="submit-btn" type="submit">SUBMIT</button>
+      </form>
+      <div class="result" id="loanResult"></div>
+    </section>
+
+  </div>
+  <footer>
+    &copy; 2025 FUTURE FARM. Direct market, smart farming, and financial empowerment.
+  </footer>
+  <script>
+    // Simple submit handlers
+    document.getElementById('loanForm').onsubmit = function(e) {
+      e.preventDefault();
+      document.getElementById('loanResult').innerText = "Loan Application submitted successfully! Our team will contact you soon.";
+    };
+    
+  </script>
+</body>
+</html>
